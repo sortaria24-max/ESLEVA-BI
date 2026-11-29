@@ -17,7 +17,7 @@ ESLEVA-BI/
 │   ├── sql/        Scripts de creación y carga de la base de datos PostgreSQL (ERP)
 │   ├── excel/      Ficheros departamentales: calidad y presupuesto
 │   └── mes/        Ficheros CSV mensuales del sistema de captura de planta (MES)
-├── powerbi/        Proyecto de Power BI y script de Python para el cálculo del OEE
+├── powerbi/        Proyecto de Power BI (ESLEVA_BI.pbix), script de Python del MES y certificado de Supabase
 └── docs/           Guía para recrear la base de datos y figuras del diseño
 ```
 
@@ -63,6 +63,34 @@ En Power BI Desktop: **Obtener datos > Web > Avanzado**, pega la URL y, en **Par
 
 Si no fuera posible acceder a la base de datos en la nube, puede recrearse en cualquier instancia de PostgreSQL siguiendo la guía paso a paso [Cómo recrear la base de datos](docs/recrear_base_de_datos.md).
 
+## Proyecto de Power BI
+
+La carpeta `powerbi/` contiene el proyecto construido en la Actividad 2:
+
+| Fichero | Contenido |
+|---|---|
+| `ESLEVA_BI.pbix` | Proyecto de Power BI Desktop: ETL en Power Query, modelo en constelación de hechos, medidas DAX e informe |
+| `mes_oee.py` | Script de Python que Power BI ejecuta en la consulta `stg_oee_turno`: lee los CSV del MES, los limpia y calcula los componentes del OEE |
+| `prod-ca-2021.crt` | Certificado raíz público de Supabase, necesario para la conexión cifrada con la base de datos |
+
+El proyecto incluye:
+
+- **Cuatro fuentes de datos:** el ERP en PostgreSQL (conector nativo), los Excel de Calidad y Presupuesto y los CSV del MES (leídos directamente desde este repositorio) y la API REST de previsiones (conector Web con API key).
+- **ETL en Power Query:** 39 consultas organizadas en grupos (parámetros, orígenes, dimensiones, hechos, auxiliares y medidas), con la limpieza del Excel de Calidad, la anulación de la dinamización del presupuesto, el filtrado de pedidos anulados y la conversión del JSON de la API en tabla.
+- **Modelo de datos:** 8 tablas de hechos, 8 dimensiones (con la tabla calendario `dim_fecha` creada en DAX) y 28 relaciones.
+- **DAX:** columnas calculadas en `fact_ventas` y 38 medidas (30 de negocio y 8 de validación), con inteligencia de tiempo y medidas "a cierre" para comparar periodos equivalentes.
+- **Informe técnico-analítico** de cuatro páginas: Arquitectura y linaje, Calidad del dato, Validación del modelo y Exploración analítica.
+
+### Abrir y actualizar el proyecto
+
+El fichero `.pbix` incluye los datos importados, por lo que el informe se puede consultar sin configurar nada. Para **actualizar** los datos desde los orígenes hace falta:
+
+1. **Certificado de Supabase.** Supabase exige conexión cifrada (SSL) y Power BI solo la acepta si el certificado raíz es de confianza. Abre `powerbi/prod-ca-2021.crt` con doble clic y elige **Instalar certificado > Usuario actual > Colocar todos los certificados en el siguiente almacén > Entidades de certificación raíz de confianza**.
+2. **Credenciales de la base de datos.** Al actualizar, Power BI pide credenciales de tipo **Base de datos**: usa el usuario y la contraseña de solo lectura indicados en [Acceso a la base de datos](#acceso-a-la-base-de-datos). Los Excel, los CSV y la API usan acceso **Anónimo**.
+3. **Python con pandas**, configurado en **Archivo > Opciones y configuración > Opciones > Scripts de Python**.
+
+La carga en paralelo está limitada a dos consultas (**Archivo > Opciones > Archivo actual > Carga de datos**), porque el Session pooler de Supabase limita las conexiones simultáneas. El ajuste ya está guardado en el `.pbix`.
+
 ## Regenerar los datos
 
 Todos los ficheros de `datos/` se generan con el script `generador/generar_datos_ESLEVA.py`. Usa una semilla fija, de modo que cada ejecución produce exactamente los mismos datos. Desde la carpeta raíz del repositorio:
@@ -82,7 +110,7 @@ El script sobrescribe los ficheros de `datos/sql/`, `datos/excel/` y `datos/mes/
 
 ## Estado del proyecto
 
-- [x] Diseño del escenario, de las fuentes y del modelo de datos
+- [x] Diseño del escenario, de las fuentes y del modelo de datos (Actividad 1)
 - [x] Generación de los datos
-- [x] Carga de la base de datos en Supabase
-- [ ] Proyecto de Power BI: ETL, modelo, DAX e informes
+- [x] Carga de la base de datos en Supabase y publicación de la API de previsiones
+- [x] Proyecto de Power BI: ETL, modelo, DAX e informe (Actividad 2)
