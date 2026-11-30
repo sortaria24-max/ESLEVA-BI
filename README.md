@@ -102,15 +102,59 @@ python generador/generar_datos_ESLEVA.py
 
 El script sobrescribe los ficheros de `datos/sql/`, `datos/excel/` y `datos/mes/` y muestra al final un resumen con el número de filas generadas.
 
+# Tablas nuevas del CMI de ESLEVA (10MBID)
+
+Generadas con `generar_tablas_cmi.py` (semilla fija, reproducible: `python generar_tablas_cmi.py <carpeta>`).
+Periodo: enero 2024 a octubre 2026. Fecha de corte: 31/10/2026. Datos sintéticos.
+
+| Archivo | Grano | Relación en el modelo |
+|---|---|---|
+| empleados | empleado | id_empleado → resto de tablas de Personas; seccion → secciones |
+| ausencias | episodio de ausencia (sin solapes) | id_empleado; fecha_inicio → Calendario |
+| horas_trabajadas | empleado × mes | id_empleado; mes → Calendario |
+| formacion | asistencia de un empleado a un curso | id_empleado; fecha → Calendario |
+| plan_formacion | sección × mes | seccion; mes → Calendario |
+| accidentes | accidente | id_empleado; fecha → Calendario |
+| polivalencia | evaluación × empleado × puesto de trabajo (nivel 0–3) | id_empleado; fecha_evaluacion |
+| coste_personal | sección × mes (Directo / Indirecto) | seccion; mes → Calendario |
+| gastos_estructura | mes × concepto | mes → Calendario |
+| secciones | sección | dimensión |
+| maquina_familia | máquina × familia | puente MES ↔ familias |
+| objetivos | KPI u objetivo del CMI | meta, sentido y referencia para semáforo y tendencia |
+
+## Cifras de control (ene–oct 2026)
+- Plantilla 240 a 31/10/2026 (234 a 31/10/2025).
+- Absentismo 5,50 % (2025: 5,10 %) = horas_ausencia / horas_teoricas.
+- Formación 4.320 h reales frente a 3.840 h de plan; 18,2 h por persona.
+- Accidentes con baja 3 (igual que ene–oct 2025); sin baja 16 (1,6 al mes; 2025: 2,0 al mes).
+- Horas trabajadas 348.511; índice de frecuencia 8,6 (año 2025: 9,9).
+- Rotación 5,9 % (14 bajas / plantilla media; 2025: 6,1 %).
+- Polivalencia 62 % de los 50 puestos con ≥ 2 personas de nivel ≥ 2 (2025: 56 %).
+- Personal indirecto 337 k€/mes + gastos de estructura 92 k€/mes ≈ 430 k€/mes.
+
+## Supuesto del EBITDA
+EBITDA = margen bruto del modelo − coste de personal **Indirecto** − gastos de estructura.
+Se supone que el coste de la mano de obra directa (Prensas y Soldadura) ya está dentro del coste de ventas del modelo de 09MBID. Si no fuera así, hay que restar también el coste Directo.
+
+
 ### Particularidades de las fuentes
 
 - Los CSV del MES usan el punto y coma (`;`) como separador y contienen algunos registros duplicados.
 - El Excel de presupuesto tiene un título en la primera fila y filas de `TOTAL` que deben eliminarse en la transformación.
 - El Excel de calidad contiene fechas en formatos mixtos, variantes en los nombres, celdas vacías y duplicados, como ocurre con los registros manuales reales.
 
-## Estado del proyecto
+## Estado del proyecto 09MBID
 
 - [x] Diseño del escenario, de las fuentes y del modelo de datos (Actividad 1)
 - [x] Generación de los datos
 - [x] Carga de la base de datos en Supabase y publicación de la API de previsiones
 - [x] Proyecto de Power BI: ETL, modelo, DAX e informe (Actividad 2)
+
+## Estado del proyecto 10MBID
+
+- [x] Diseño del Cuadro de Mando Integral (Kaplan y Norton): 4 perspectivas, KPI, objetivos y regla del semáforo (Actividad 1)
+- [x] Generación de las tablas de Personas, coste de personal, gastos de estructura y tabla de objetivos
+- [ ] Carga de las tablas nuevas en el modelo de Power BI y relaciones con Calendario
+- [ ] Medidas DAX del CMI: EBITDA, Personas, semáforo y tendencia
+- [ ] Informe del CMI en Power BI: páginas Financiero, Clientes, Operaciones y Personas
+- [ ] Memoria de la actividad
