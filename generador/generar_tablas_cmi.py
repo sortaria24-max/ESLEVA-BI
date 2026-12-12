@@ -312,7 +312,7 @@ OB = pd.DataFrame([
  ("Objetivo","C3","Clientes",3,"Diversificar riesgo de calidad","por cliente",0.25,"% del coste de no calidad","Menor es mejor","Mismo periodo 2025","Calidad"),
  ("Objetivo","C4","Clientes",4,"Retención de clientes",None,1.00,"%","Mayor es mejor","Año 2025","Dirección comercial"),
  ("KPI","OK1","Operaciones",1,"OEE de enero a octubre",None,0.85,"%","Mayor es mejor","Mismo periodo 2025","Dirección de operaciones"),
- ("KPI","OK2","Operaciones",2,"Paradas no planificadas al mes","media de las 5 líneas",50,"h/mes","Menor es mejor","Mismo periodo 2025","Mantenimiento"),
+ ("KPI","OK2","Operaciones",2,"Paradas no planificadas al mes","total de las 5 líneas",50,"h/mes","Menor es mejor","Mismo periodo 2025","Mantenimiento"),
  ("KPI","OK3","Operaciones",3,"Entregas a tiempo",None,0.95,"%","Mayor es mejor","Mismo periodo 2025","Logística"),
  ("Objetivo","O1","Operaciones",1,"OEE de la PR-03","Menos eficiente 2025",0.85,"%","Mayor es mejor","Año 2025","Dirección de operaciones"),
  ("Objetivo","O2","Operaciones",2,"Fiabilidad de la PR-03","Tarjeta viva",8,"h/mes","Menor es mejor","Año 2025","Mantenimiento"),
