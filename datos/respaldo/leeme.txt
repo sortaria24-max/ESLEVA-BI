@@ -1,0 +1,1 @@
+Creo una carpteta respaldo/ con los archivos de respaldo para poder actualizar el Dashboard de Power BI si Supabase cae o se queda incativa.
