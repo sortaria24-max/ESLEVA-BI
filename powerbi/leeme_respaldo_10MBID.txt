@@ -1,0 +1,67 @@
+ESLEVA BI - Actividad I (10MBID)
+LEEME del archivo de respaldo: 10_ESLEVA_BI_respaldo.pbix
+=========================================================
+
+PARA QUÉ SIRVE
+--------------
+El proyecto principal es 10_ESLEVA_BI.pbix. Carga los datos desde Supabase
+(PostgreSQL y API REST), desde GitHub (Excel) y ejecuta un script de Python
+para el OEE. Necesita conexión a internet, el certificado de Supabase y
+Python con pandas.
+Para poder acceder a Supabase, hay que instalar el certificado prod-ca-2021.crt
+incluido en el ZIP.
+
+10_ESLEVA_BI_respaldo.pbix es el mismo modelo, con las mismas consultas,
+tipos, relaciones y medidas, pero lee TODO de las carpetas de este ZIP.
+No usa internet, ni Supabase, ni GitHub, ni Python. Está pensado para
+poder actualizar el informe aunque alguno de esos servicios no esté
+disponible.
+
+CÓMO ABRIR EL RESPALDO (una sola vez)
+-------------------------------------
+Power BI Desktop no admite rutas relativas, así que el respaldo guarda la
+ruta de la carpeta en un parámetro llamado p_carpeta. Hay que ajustarlo a
+la ubicación donde se haya descomprimido el ZIP:
+
+1. Al descomprimir el ZIP, dentro deben verse las carpetas API, ERP, Excel y MES.
+
+2. Abrir 10_ESLEVA_BI_respaldo.pbix con Power BI Desktop.
+   Si al abrirlo aparece un error de carga, cerrar la ventana emergente: es normal,
+   porque la ruta guardada es la de mi equipo.
+
+3. Inicio > Transformar datos > Editar parámetros.
+
+4. En p_carpeta, abajo del todo, escribir la ruta de la carpeta donde se ha descomprimido
+   el ZIP, terminada en una barra invertida (\). Ejemplo:
+       C:\Users\profesor\Entrega_10MBID\
+   Consejo: abrir esa carpeta en el Explorador de archivos, hacer clic en
+   la barra de direcciones, copiar la ruta y añadir "\" al final.
+
+5. Aceptar y después Cerrar y aplicar (o Actualizar).
+
+Si aparece el error "No se puede encontrar una parte de la ruta de
+acceso ... Entrega_10MBIDERP\...", falta la barra invertida final en p_carpeta.
+Si el ZIP se descomprime dentro de una carpeta extra (Entrega_10MBID\Entrega_10MBID\),
+la ruta debe apuntar a la que contiene directamente las carpetas API, ERP, Excel y MES.
+
+QUÉ LEE CADA CONSULTA
+---------------------
+  stg_clientes, stg_compras, stg_familias, stg_lineas_pedido,
+  stg_maquinas, stg_materias_primas, stg_ordenes_fabricacion,
+  stg_pedidos_venta, stg_productos, stg_proveedores   ->  ERP\*.csv
+  stg_previsiones                                     ->  API\previsiones_cliente.csv
+  stg_calidad_inspecciones, stg_calidad_reclamaciones ->  Excel\calidad_ESLEVA.xlsx
+  stg_presupuesto                                     ->  Excel\presupuesto_ESLEVA.xlsx
+  stg_empleados, stg_ausencias, stg_horas_trabajadas, stg_formacion,
+  stg_plan_formacion, stg_accidentes, stg_polivalencia, stg_coste_personal,
+  stg_gastos_estructura, stg_secciones, stg_maquina_familia,
+  stg_objetivos                                       ->  Excel\<nombre de la tabla>.xlsx
+  stg_oee_turno                                       ->  MES\oee_turno.csv
+  aux_resumen_limpieza                                ->  MES\resumen_limpieza.csv
+
+La carpeta MES\mensuales contiene los 34 CSV mensuales (enero de 2024 a octubre
+de 2026) que usa el script de Python del proyecto principal. El respaldo no los
+lee: sus resultados ya están en MES\oee_turno.csv.
+
+dim_turno, aux_correcciones_etl y _Medidas están incluidos dentro del
+propio .pbix (Introducir datos). dim_fecha y aux_posicion son tablas calculadas con DAX.
