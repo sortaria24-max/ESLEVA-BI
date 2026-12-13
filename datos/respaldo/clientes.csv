@@ -1,0 +1,13 @@
+id_cliente,nombre,tipo,pais,ciudad,condiciones_pago_dias
+1,Sistemas Segarra S.A.,Tier 1,España,Valencia,60
+2,Vehículos Escrivá S.A.,OEM,España,Almussafes,30
+3,Módulos Gomis S.A.,Tier 1,España,Zaragoza,30
+4,Ensamblajes Gaya S.A.,Tier 1,España,Vigo,30
+5,Autosistemas Salcedo Lda.,Tier 1,Portugal,Aveiro,30
+6,Estructuras Haro SAS,Tier 1,Francia,Rennes,30
+7,Sistemas Pareja S.A.,Tier 1,España,Barcelona,30
+8,Vehículos Hoyos GmbH,OEM,Alemania,Stuttgart,60
+9,Módulos Frías S.A.,Tier 1,España,Pamplona,30
+10,Ensamblajes Izaguirre Lda.,Tier 1,Portugal,Palmela,60
+11,Autosistemas Farré SAS,Tier 1,Francia,Sochaux,30
+12,Estructuras Solana GmbH,Tier 1,Alemania,Wolfsburg,60

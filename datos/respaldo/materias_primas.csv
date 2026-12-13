@@ -1,0 +1,6 @@
+id_materia_prima,nombre,tipo,id_proveedor_principal,id_proveedor_alternativo
+1,Bobina de acero DC04,Acero,1,2
+2,Acero de alta resistencia HSLA 420,Acero,2,1
+3,Fleje galvanizado DX51D,Acero,3,1
+4,Aluminio 5754,Aluminio,4,5
+5,Aluminio 6082,Aluminio,4,5

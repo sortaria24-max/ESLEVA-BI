@@ -1,0 +1,6 @@
+id_maquina,codigo,descripcion,tipo,tonelaje,cadencia_teorica
+1,PR-01,Prensa transfer 800 t,Prensa,800,530
+2,PR-02,Prensa progresiva 400 t,Prensa,400,360
+3,PR-03,Prensa de alto tonelaje 1600 t,Prensa,1600,580
+4,SL-01,Célula de soldadura robotizada 1,Soldadura,,40
+5,SL-02,Célula de soldadura robotizada 2,Soldadura,,80
